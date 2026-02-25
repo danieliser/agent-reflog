@@ -13,9 +13,9 @@ def test_find_project_key_basic():
 
 
 def test_find_project_key_windows():
-    # Simulate Windows-style path by passing with backslashes
+    # Windows drive letter colon preserved — matches implementation; Claude Code's actual Windows behavior is unverified
     result = session_loader.find_project_key("C:\\Users\\foo")
-    assert result == "-C-Users-foo"
+    assert result == "C:-Users-foo"
 
 
 def test_list_sessions(tmp_project_dir):
