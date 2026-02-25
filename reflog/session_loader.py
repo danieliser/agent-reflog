@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -12,7 +13,9 @@ def find_project_key(cwd: str) -> str:
 
     Example: /Users/foo/bar -> -Users-foo-bar
     """
-    return cwd.replace("/", "-")
+    # Normalize to forward slashes (handles Windows backslashes)
+    normalized = cwd.replace(os.sep, "/").replace("\\", "/")
+    return normalized.replace("/", "-")
 
 
 def get_project_dir(cwd: str) -> Path:

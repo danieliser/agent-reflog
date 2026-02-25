@@ -26,6 +26,8 @@ class ReplayResult:
     operation: FileOperation
     status: str  # "SUCCESS" | "CONFLICT" | "ALREADY_APPLIED" | "SKIPPED" | "ERROR"
     error_msg: Optional[str] = None
+    old_content: Optional[str] = None
+    new_content: Optional[str] = None
 
 
 @dataclass
