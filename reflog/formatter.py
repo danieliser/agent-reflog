@@ -113,8 +113,7 @@ def format_operations(operations: list[FileOperation]) -> str:
     return "\n".join(lines)
 
 
-def format_replay_results(results: list[ReplayResult]) -> str:
-    dry_run = all(r.new_content is None and r.status != "ERROR" for r in results) if results else False
+def format_replay_results(results: list[ReplayResult], dry_run: bool = False) -> str:
 
     lines = []
     if dry_run:
@@ -175,8 +174,10 @@ def format_replay_results(results: list[ReplayResult]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def format_rewind_results(results: list[RewindResult]) -> str:
+def format_rewind_results(results: list[RewindResult], dry_run: bool = False) -> str:
     lines = []
+    if dry_run:
+        lines.append("DRY RUN — use --apply to write changes\n")
     reverted = 0
     conflicts = 0
 
