@@ -39,7 +39,7 @@ reflog rewind abc12345 --apply --from 5
 ## How it works
 
 agent-reflog reads JSONL session files from `~/.claude/projects/` and extracts tool call
-records that represent file operations (reads, writes, edits). It builds an ordered log of
+records that represent file operations (edits and writes). It builds an ordered log of
 every operation the agent performed, including the before/after content where available,
 so you can replay forward to recover lost changes or rewind backward to undo unwanted ones.
 
