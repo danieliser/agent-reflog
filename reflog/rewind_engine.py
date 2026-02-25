@@ -63,6 +63,9 @@ def reverse_edit(op: FileOperation, dry_run: bool) -> RewindResult:
         reversed_content = current_content.replace(new_string, old_string, 1)
 
     if not dry_run:
-        path.write_text(reversed_content, encoding="utf-8")
+        try:
+            path.write_text(reversed_content, encoding="utf-8")
+        except OSError as e:
+            return RewindResult(operation=op, status="ERROR", error_msg=str(e))
 
     return RewindResult(operation=op, status="REVERSED")

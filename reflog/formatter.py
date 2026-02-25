@@ -46,7 +46,7 @@ def format_session_list(
     rows = []
     for s in sessions:
         try:
-            dt = datetime.fromisoformat(s.modified)
+            dt = datetime.fromisoformat(s.modified.replace("Z", "+00:00"))
             date_str = dt.strftime("%Y-%m-%d %H:%M")
         except (ValueError, TypeError):
             date_str = str(s.modified)[:16]
@@ -163,7 +163,6 @@ def format_replay_results(results: list[ReplayResult], dry_run: bool = False) ->
     if HAS_RICH:
         from io import StringIO
         from rich.console import Console as _Console
-        from rich.markup import render
 
         sio = StringIO()
         rich_console = _Console(file=sio, highlight=False)

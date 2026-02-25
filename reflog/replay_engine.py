@@ -38,7 +38,10 @@ def apply_edit(op: FileOperation, dry_run: bool) -> ReplayResult:
         new_content = current_content.replace(old_string, new_string, 1)
 
     if not dry_run:
-        path.write_text(new_content, encoding="utf-8")
+        try:
+            path.write_text(new_content, encoding="utf-8")
+        except OSError as e:
+            return ReplayResult(operation=op, status="ERROR", error_msg=str(e))
 
     return ReplayResult(
         operation=op,
@@ -49,17 +52,19 @@ def apply_edit(op: FileOperation, dry_run: bool) -> ReplayResult:
 
 
 def apply_write(op: FileOperation, dry_run: bool) -> ReplayResult:
-    file_path = op.input_data.get("file_path", op.file_path)
     content = op.input_data.get("content", "")
-    path = Path(file_path)
+    path = Path(op.file_path)
 
     error_msg: Optional[str] = None
     if path.exists():
         error_msg = "file exists, will overwrite"
 
     if not dry_run:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(content, encoding="utf-8")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+        except OSError as e:
+            return ReplayResult(operation=op, status="ERROR", error_msg=str(e))
 
     return ReplayResult(
         operation=op,
