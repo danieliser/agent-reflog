@@ -66,7 +66,7 @@ def list_sessions(
 def load_session_messages(jsonl_path: Path) -> list[dict]:
     """Stream-parse JSONL file line by line. Skip malformed lines with warning."""
     messages = []
-    with jsonl_path.open() as f:
+    with jsonl_path.open(encoding="utf-8") as f:
         for lineno, line in enumerate(f, 1):
             line = line.strip()
             if not line:

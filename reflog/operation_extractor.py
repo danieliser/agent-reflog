@@ -44,6 +44,9 @@ def extract_operations(messages: list[dict]) -> list[FileOperation]:
 
             input_data = block["input"]
             file_path = input_data.get("file_path", "")
+            if not file_path:
+                print(f"Warning: tool_use block has empty file_path (id={block.get('id')})", file=sys.stderr)
+                continue
             tool_call_id = block.get("id", "")
 
             if name == "Edit":
